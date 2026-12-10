@@ -7,8 +7,8 @@ export default function Footer() {
   return (
     <footer className="bg-charcoal text-ivory/70">
       <div className="section-padding pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-          <div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="font-display text-2xl text-ivory tracking-[0.2em] uppercase font-light mb-6">
               Pisha
             </h3>
@@ -68,7 +68,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-6">
               Na Ndiqni
             </h4>
@@ -98,7 +98,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ivory/10 px-6 md:px-12 lg:px-20 xl:px-32 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="border-t border-ivory/10 px-5 sm:px-8 md:px-12 lg:px-20 xl:px-32 pt-6 pb-24 sm:pb-6 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
         <p className="text-xs text-ivory/40 tracking-wider">
           &copy; {new Date().getFullYear()} Mobileria Pisha. Të gjitha të drejtat e rezervuara.
         </p>

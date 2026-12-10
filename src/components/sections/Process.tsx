@@ -30,7 +30,7 @@ export default function Process() {
       <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-wood-deep/20 to-transparent" />
 
       <div className="section-padding relative z-10">
-        <ScrollReveal className="text-center mb-20">
+        <ScrollReveal className="text-center mb-12 md:mb-20">
           <span className="text-xs tracking-[0.3em] uppercase text-gold font-medium mb-4 block">
             Procesi Ynë
           </span>
@@ -41,7 +41,7 @@ export default function Process() {
           <div className="luxury-divider mx-auto" />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <ScrollReveal direction="left">
             <div className="space-y-2">
               {processSteps.map((step, index) => {
@@ -52,7 +52,7 @@ export default function Process() {
                   <button
                     key={step.step}
                     onClick={() => setActiveStep(index)}
-                    className={`w-full flex items-center gap-6 p-5 text-left transition-all duration-500 border-l-2 ${
+                    className={`w-full flex items-start lg:items-center gap-4 sm:gap-6 p-4 sm:p-5 text-left transition-all duration-500 border-l-2 ${
                       isActive
                         ? "border-gold bg-white/5"
                         : "border-transparent hover:bg-white/[0.02]"
@@ -73,6 +73,19 @@ export default function Process() {
                       >
                         {step.title}
                       </h3>
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.p
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="lg:hidden overflow-hidden text-ivory/60 text-sm leading-relaxed font-light pt-2"
+                          >
+                            {step.description}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
                     </div>
                     <div
                       className={`p-2 transition-colors ${
@@ -87,7 +100,7 @@ export default function Process() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal direction="right">
+          <ScrollReveal direction="right" className="hidden lg:block">
             <div className="relative min-h-[300px] flex items-center">
               <AnimatePresence mode="wait">
                 <motion.div

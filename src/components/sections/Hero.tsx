@@ -18,15 +18,26 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
   return (
-    <section id="hero" ref={ref} className="relative h-screen min-h-[700px] overflow-hidden">
+    <section id="hero" ref={ref} className="relative h-[100svh] min-h-[560px] overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&q=85"
           alt="Mobileria premium luksoze"
           fill
           priority
-          className="object-cover"
+          className="object-cover hidden md:block"
           sizes="100vw"
+        />
+        {/* On phones the background is one of the workshop's own (portrait) kitchen reels. */}
+        <video
+          src="/kitchens/DX4z9ryI3De.mp4"
+          poster="/kitchens/DX4z9ryI3De.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover md:hidden"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/40 to-charcoal/70" />
       </motion.div>
@@ -38,8 +49,8 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2.4 }}
-          className="glass-dark rounded-sm px-6 py-3 mb-8"
+          transition={{ duration: 1, delay: 1.6 }}
+          className="glass-dark rounded-sm px-5 py-2.5 sm:px-6 sm:py-3 mb-6 sm:mb-8"
         >
           <span className="text-xs tracking-[0.3em] uppercase text-gold font-medium">
             Mobileria Premium
@@ -50,7 +61,7 @@ export default function Hero() {
           <motion.h1
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
-            transition={{ duration: 1, delay: 2.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 1, delay: 1.7, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="editorial-heading text-ivory text-balance max-w-4xl"
           >
             Mjeshtëri në Dru.
@@ -62,8 +73,8 @@ export default function Hero() {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 2.8 }}
-          className="font-body text-ivory/70 text-lg md:text-xl max-w-2xl mb-12 leading-relaxed font-light"
+          transition={{ duration: 0.8, delay: 2 }}
+          className="font-body text-ivory/75 text-base sm:text-lg md:text-xl max-w-2xl mb-10 sm:mb-12 leading-relaxed font-light"
         >
           Krijojmë mobilie premium të punuara me përkushtim, cilësi dhe dizajn të jashtëzakonshëm.
         </motion.p>
@@ -71,13 +82,13 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 3 }}
-          className="flex flex-col sm:flex-row gap-4"
+          transition={{ duration: 0.8, delay: 2.2 }}
+          className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none sm:w-auto"
         >
-          <MagneticButton href="#portfolio" variant="secondary">
+          <MagneticButton href="#portfolio" variant="secondary" className="w-full sm:w-auto">
             Shiko Punimet
           </MagneticButton>
-          <MagneticButton href="#contact" variant="outline">
+          <MagneticButton href="#contact" variant="outline" className="w-full sm:w-auto">
             Kontakto Tani
           </MagneticButton>
         </motion.div>
@@ -86,8 +97,8 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 3.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        transition={{ delay: 2.7, duration: 1 }}
+        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

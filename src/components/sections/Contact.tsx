@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { Phone, Mail, MapPin, Send, Instagram, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Send, Instagram, Facebook, MessageCircle } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import GlassCard from "@/components/ui/GlassCard";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -49,7 +49,7 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-ivory relative">
       <div className="section-padding">
-        <ScrollReveal className="text-center mb-20">
+        <ScrollReveal className="text-center mb-10 md:mb-20">
           <span className="text-xs tracking-[0.3em] uppercase text-gold font-medium mb-4 block">
             Kontakt
           </span>
@@ -60,9 +60,29 @@ export default function Contact() {
           <div className="luxury-divider mx-auto" />
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        {/* Phones get one-tap actions before the form. */}
+        <div className="grid grid-cols-3 gap-2 mb-8 lg:hidden">
+          {[
+            { icon: Phone, label: "Telefono", href: `tel:${companyInfo.phone.replace(/\s/g, "")}` },
+            { icon: MessageCircle, label: "WhatsApp", href: `https://wa.me/${companyInfo.whatsapp}` },
+            { icon: MapPin, label: "Lokacioni", href: companyInfo.mapsUrl },
+          ].map((action) => (
+            <a
+              key={action.label}
+              href={action.href}
+              target={action.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-2 border border-charcoal/10 bg-white/60 py-4 text-charcoal active:bg-gold/10"
+            >
+              <action.icon size={20} strokeWidth={1.25} className="text-gold" />
+              <span className="text-[10px] tracking-[0.15em] uppercase">{action.label}</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
           <ScrollReveal direction="left">
-            <GlassCard className="p-8 md:p-10" hover={false}>
+            <GlassCard className="p-5 sm:p-8 md:p-10" hover={false}>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label
@@ -169,7 +189,7 @@ export default function Contact() {
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      className="text-charcoal font-light hover:text-gold transition-colors"
+                      className="text-charcoal font-light hover:text-gold transition-colors break-words"
                     >
                       {item.value}
                     </a>

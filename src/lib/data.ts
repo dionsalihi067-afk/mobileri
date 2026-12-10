@@ -139,20 +139,39 @@ export const services = [
 
 export const kitchenInstagram = "https://www.instagram.com/pisha_kitchen/";
 
-export const portfolioCategories = ["Të Gjitha", "Foto", "Video"];
-
 const reel = (id: string) => `https://www.instagram.com/pisha_kitchen/reel/${id}/`;
 
-export const portfolioProjects = [
-  { id: 1, type: "Foto", title: "Kuzhinë në formë L me vitrina të ndriçuara", image: "/kitchens/DfOw9ZaCF94.jpg" },
-  { id: 2, type: "Video", title: "Kolonë me furrë dhe mikrovalë inkaso", image: "/kitchens/DYeBANro9B8.jpg", video: "/kitchens/DYeBANro9B8.mp4", href: reel("DYeBANro9B8") },
-  { id: 3, type: "Foto", title: "Kuzhinë me ishull dhe fronte druri", image: "/kitchens/Cu_fcAwgPQ8.jpg" },
-  { id: 4, type: "Video", title: "Kuzhinë me ishull", image: "/kitchens/DX4z9ryI3De.jpg", video: "/kitchens/DX4z9ryI3De.mp4", href: reel("DX4z9ryI3De") },
-  { id: 5, type: "Foto", title: "Kuzhinë gri me sipërfaqe pune të zezë", image: "/kitchens/DWSQPtUiPFj.jpg" },
-  { id: 6, type: "Video", title: "Kuzhinë me panel mermeri", image: "/kitchens/DMBOrb7MvX4.jpg", video: "/kitchens/DMBOrb7MvX4.mp4", href: reel("DMBOrb7MvX4") },
-  { id: 7, type: "Foto", title: "Kuzhinë lineare bardhë e zi", image: "/kitchens/C3Z-8IoNJGg.jpg" },
-  { id: 8, type: "Video", title: "Kuzhinë klasike e bardhë", image: "/kitchens/DIswQkcg31i.jpg", video: "/kitchens/DIswQkcg31i.mp4", href: reel("DIswQkcg31i") },
-  { id: 9, type: "Foto", title: "Kuzhinë e bardhë me panel druri", image: "/kitchens/Cyk3ZBSMs_C.jpg" },
+export type PortfolioPhoto = {
+  id: string;
+  title: string;
+  style: string;
+  image: string;
+};
+
+export type PortfolioReel = {
+  id: string;
+  title: string;
+  image: string;
+  video: string;
+  href: string;
+};
+
+// Photos are listed in the order the bento grid shows them; the first one is the large tile.
+export const portfolioPhotos: PortfolioPhoto[] = [
+  { id: "DfOw9ZaCF94", title: "Kuzhinë në formë L me vitrina të ndriçuara", style: "Moderne", image: "/kitchens/DfOw9ZaCF94.jpg" },
+  { id: "Cu_fcAwgPQ8", title: "Kuzhinë me ishull dhe fronte druri", style: "Me ishull", image: "/kitchens/Cu_fcAwgPQ8.jpg" },
+  { id: "C0XA3N2tKot", title: "Kuzhinë druri në formë L", style: "Dru natyral", image: "/kitchens/C0XA3N2tKot.jpg" },
+  { id: "DWSQPtUiPFj", title: "Kuzhinë gri me sipërfaqe pune të zezë", style: "Minimaliste", image: "/kitchens/DWSQPtUiPFj.jpg" },
+  { id: "DIg-hlysBUw", title: "Vitrinë me xham dhe profil të zi", style: "Detaj", image: "/kitchens/DIg-hlysBUw.jpg" },
+  { id: "Cyk3ZBSMs_C", title: "Kuzhinë e bardhë me panel druri", style: "Klasike moderne", image: "/kitchens/Cyk3ZBSMs_C.jpg" },
+  { id: "C3Z-8IoNJGg", title: "Kuzhinë lineare bardhë e zi", style: "Lineare", image: "/kitchens/C3Z-8IoNJGg.jpg" },
+];
+
+export const portfolioReels: PortfolioReel[] = [
+  { id: "DX4z9ryI3De", title: "Kuzhinë me ishull", image: "/kitchens/DX4z9ryI3De.jpg", video: "/kitchens/DX4z9ryI3De.mp4", href: reel("DX4z9ryI3De") },
+  { id: "DYeBANro9B8", title: "Kolonë me furrë dhe mikrovalë inkaso", image: "/kitchens/DYeBANro9B8.jpg", video: "/kitchens/DYeBANro9B8.mp4", href: reel("DYeBANro9B8") },
+  { id: "DMBOrb7MvX4", title: "Kuzhinë me panel mermeri", image: "/kitchens/DMBOrb7MvX4.jpg", video: "/kitchens/DMBOrb7MvX4.mp4", href: reel("DMBOrb7MvX4") },
+  { id: "DIswQkcg31i", title: "Kuzhinë klasike e bardhë", image: "/kitchens/DIswQkcg31i.jpg", video: "/kitchens/DIswQkcg31i.mp4", href: reel("DIswQkcg31i") },
 ];
 
 export const whyChooseUs = [

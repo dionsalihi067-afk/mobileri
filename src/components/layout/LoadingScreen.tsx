@@ -9,7 +9,7 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     setMounted(true);
-    const timer = setTimeout(() => setIsLoading(false), 2200);
+    const timer = setTimeout(() => setIsLoading(false), 1400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -33,7 +33,7 @@ export default function LoadingScreen() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-center"
           >
-            <h1 className="font-display text-3xl md:text-4xl text-ivory tracking-[0.3em] uppercase font-light mb-6">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl text-ivory tracking-[0.25em] sm:tracking-[0.3em] uppercase font-light mb-6 px-6">
               Mobileria Pisha
             </h1>
             <div className="luxury-divider mx-auto mb-6" />
@@ -50,7 +50,7 @@ export default function LoadingScreen() {
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 1.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-wood-deep via-gold to-wood-deep origin-left"
           />
         </motion.div>

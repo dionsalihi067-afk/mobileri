@@ -9,7 +9,15 @@
 
   body {
     @apply bg-ivory text-charcoal font-body antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 16px inputs stop iOS Safari from zooming in on focus. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 
   ::selection {
@@ -35,11 +43,11 @@
   }
 
   .section-padding {
-    @apply px-6 md:px-12 lg:px-20 xl:px-32 py-24 md:py-32 lg:py-40;
+    @apply px-5 sm:px-8 md:px-12 lg:px-20 xl:px-32 py-16 sm:py-24 md:py-32 lg:py-40;
   }
 
   .editorial-heading {
-    @apply font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight leading-[1.1];
+    @apply font-display text-[2.35rem] sm:text-5xl lg:text-6xl xl:text-7xl font-light tracking-tight leading-[1.08];
   }
 
   .editorial-subheading {
@@ -54,6 +62,18 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
   }
 }
 
@@ -73,4 +93,14 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #a88b4a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

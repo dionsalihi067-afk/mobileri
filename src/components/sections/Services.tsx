@@ -31,7 +31,7 @@ export default function Services() {
       <div className="absolute inset-0 bg-luxury-gradient opacity-30" />
 
       <div className="section-padding relative z-10">
-        <ScrollReveal className="text-center mb-20">
+        <ScrollReveal className="text-center mb-12 md:mb-20">
           <span className="text-xs tracking-[0.3em] uppercase text-gold font-medium mb-4 block">
             Shërbimet Tona
           </span>
@@ -40,7 +40,7 @@ export default function Services() {
             <span className="italic text-gold-light">Çdo Detaj</span>
           </h2>
           <div className="luxury-divider mx-auto mb-6" />
-          <p className="text-ivory/60 max-w-2xl mx-auto font-light text-lg">
+          <p className="text-ivory/60 max-w-2xl mx-auto font-light text-base md:text-lg">
             Jemi të specializuar vetëm në kuzhina. Nga projekti i parë deri te
             montimi final, krijojmë kuzhina elegante dhe funksionale.
           </p>
@@ -51,7 +51,7 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="space-y-4 max-w-4xl mx-auto"
+          className="space-y-3 md:space-y-4 max-w-4xl mx-auto"
         >
           {services.map((service) => {
             const Icon = iconMap[service.icon];
@@ -68,14 +68,14 @@ export default function Services() {
                     onClick={() =>
                       setExpandedId(isExpanded ? null : service.id)
                     }
-                    className="w-full flex items-center justify-between p-6 md:p-8 text-left"
+                    className="w-full flex items-center justify-between p-4 sm:p-6 md:p-8 text-left"
                   >
-                    <div className="flex items-center gap-6">
-                      <div className="p-3 border border-gold/30 text-gold">
+                    <div className="flex items-center gap-4 md:gap-6">
+                      <div className="p-2.5 md:p-3 border border-gold/30 text-gold shrink-0">
                         {Icon && <Icon size={22} strokeWidth={1} />}
                       </div>
                       <div>
-                        <h3 className="font-display text-xl md:text-2xl text-ivory font-light tracking-wide">
+                        <h3 className="font-display text-lg sm:text-xl md:text-2xl text-ivory font-light tracking-wide leading-snug">
                           {service.title}
                         </h3>
                         <p className="text-ivory/50 text-sm mt-1 font-light hidden sm:block">
@@ -101,8 +101,8 @@ export default function Services() {
                         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 md:px-8 pb-8 pt-0 border-t border-white/5">
-                          <p className="text-ivory/50 text-sm mt-6 mb-6 font-light sm:hidden">
+                        <div className="px-4 sm:px-6 md:px-8 pb-6 md:pb-8 pt-0 border-t border-white/5">
+                          <p className="text-ivory/50 text-sm mt-5 mb-5 font-light sm:hidden">
                             {service.description}
                           </p>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:mt-6">

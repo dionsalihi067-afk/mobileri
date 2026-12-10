@@ -51,7 +51,7 @@ export default function MagneticButton({
     onMouseLeave: handleMouseLeave,
     animate: { x: position.x, y: position.y },
     transition: { type: "spring" as const, stiffness: 150, damping: 15, mass: 0.1 },
-    className: `relative inline-flex items-center justify-center px-8 py-4 text-sm tracking-[0.15em] uppercase font-medium transition-colors duration-500 ${variants[variant]} ${className}`,
+    className: `relative inline-flex items-center justify-center px-7 sm:px-8 py-4 text-xs sm:text-sm tracking-[0.15em] uppercase font-medium transition-colors duration-500 ${variants[variant]} ${className}`,
   };
 
   if (href) {

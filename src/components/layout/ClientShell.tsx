@@ -25,7 +25,7 @@ export default function ClientShell({ children }: ClientShellProps) {
       <LoadingScreen />
       <SmoothScroll>
         <Navbar />
-        <main>{children}</main>
+        <main className="overflow-x-clip">{children}</main>
       </SmoothScroll>
       <WhatsAppButton />
     </>
