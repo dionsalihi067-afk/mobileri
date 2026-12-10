@@ -16,12 +16,35 @@ export default function Contact() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  // Sends the form as a pre-filled WhatsApp message to the business number.
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    const details = [
+      `Përshëndetje, jam ${formState.name.trim()}.`,
+      formState.phone.trim() ? `Telefoni: ${formState.phone.trim()}` : "",
+      formState.email.trim() ? `Email: ${formState.email.trim()}` : "",
+    ].filter(Boolean);
+    const text = `${details.join("\n")}\n\n${formState.message.trim()}`;
+    window.open(
+      `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
     setIsSubmitted(true);
     setTimeout(() => setIsSubmitted(false), 4000);
     setFormState({ name: "", email: "", phone: "", message: "" });
   };
+
+  const contactItems = [
+    { icon: Phone, label: "Telefon / WhatsApp", value: companyInfo.phone, href: `tel:${companyInfo.phone.replace(/\s/g, "")}` },
+    { icon: Mail, label: "Email", value: companyInfo.email, href: `mailto:${companyInfo.email}` },
+    { icon: MapPin, label: "Adresa", value: companyInfo.address, href: companyInfo.mapsUrl },
+  ].filter((item) => item.value);
+
+  const socials = [
+    { icon: Instagram, href: companyInfo.social.instagram, label: "Instagram" },
+    { icon: Facebook, href: companyInfo.social.facebook, label: "Facebook" },
+  ].filter((social) => social.href);
 
   return (
     <section id="contact" className="bg-ivory relative">
@@ -71,7 +94,6 @@ export default function Contact() {
                     <input
                       id="email"
                       type="email"
-                      required
                       value={formState.email}
                       onChange={(e) =>
                         setFormState({ ...formState, email: e.target.value })
@@ -95,7 +117,7 @@ export default function Contact() {
                         setFormState({ ...formState, phone: e.target.value })
                       }
                       className="w-full bg-transparent border-b border-charcoal/15 py-3 text-charcoal focus:border-gold focus:outline-none transition-colors font-light"
-                      placeholder="+355 6X XXX XXXX"
+                      placeholder="+383 4X XXX XXX"
                     />
                   </div>
                 </div>
@@ -124,7 +146,7 @@ export default function Contact() {
                   className="w-full sm:w-auto"
                 >
                   <span className="flex items-center gap-3">
-                    {isSubmitted ? "Mesazhi u Dërgua!" : "Dërgo Mesazhin"}
+                    {isSubmitted ? "Po hapet WhatsApp..." : "Dërgo në WhatsApp"}
                     <Send size={16} strokeWidth={1} />
                   </span>
                 </MagneticButton>
@@ -134,11 +156,7 @@ export default function Contact() {
 
           <ScrollReveal direction="right" className="space-y-8">
             <div className="space-y-6">
-              {[
-                { icon: Phone, label: "Telefon", value: companyInfo.phone },
-                { icon: Mail, label: "Email", value: companyInfo.email },
-                { icon: MapPin, label: "Adresa", value: companyInfo.address },
-              ].map((item) => (
+              {contactItems.map((item) => (
                 <div key={item.label} className="flex items-start gap-4">
                   <div className="p-3 border border-gold/20 text-gold">
                     <item.icon size={18} strokeWidth={1} />
@@ -147,7 +165,14 @@ export default function Contact() {
                     <span className="text-xs tracking-[0.15em] uppercase text-charcoal/40 block mb-1">
                       {item.label}
                     </span>
-                    <p className="text-charcoal font-light">{item.value}</p>
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      className="text-charcoal font-light hover:text-gold transition-colors"
+                    >
+                      {item.value}
+                    </a>
                   </div>
                 </div>
               ))}
@@ -158,10 +183,7 @@ export default function Contact() {
                 Na Ndiqni
               </span>
               <div className="flex gap-3">
-                {[
-                  { icon: Instagram, href: companyInfo.social.instagram, label: "Instagram" },
-                  { icon: Facebook, href: companyInfo.social.facebook, label: "Facebook" },
-                ].map((social) => (
+                {socials.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
@@ -178,14 +200,14 @@ export default function Contact() {
 
             <div className="relative aspect-video overflow-hidden border border-charcoal/10">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.0!2d19.8187!3d41.3275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE5JzM5LjAiTiAxOcKwNDknMDcuMyJF!5e0!3m2!1ssq!2sal!4v1"
+                src={companyInfo.mapsEmbed}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Vendndodhja e Mobileria Pisha"
+                title="Vendndodhja e Pisha Kitchen"
                 className="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-700"
               />
             </div>

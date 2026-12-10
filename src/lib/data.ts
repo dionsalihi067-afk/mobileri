@@ -1,14 +1,17 @@
 export const companyInfo = {
   name: "Mobileria Pisha",
   tagline: "Mjeshtëri në Dru. Elegancë pa Kompromis.",
-  phone: "+355 69 123 4567",
-  email: "info@mobileriapisha.al",
-  address: "Rruga e Mobilerisë, Nr. 15, Tiranë, Shqipëri",
-  whatsapp: "355691234567",
+  phone: "+383 49 335 005",
+  // Lini bosh ("") që të mos shfaqet në faqe.
+  email: "",
+  address: "Drenas 13000, Kosovë",
+  mapsUrl:
+    "https://www.google.com/maps/place/Pisha+Kitchen/@42.6310404,20.8833843,17z/data=!4m6!3m5!1s0x13536f0d5ab693d3:0xa78000487177a2b9!8m2!3d42.6310404!4d20.8833843!16s%2Fg%2F11jzgtxxtq",
+  mapsEmbed: "https://maps.google.com/maps?q=42.6310404,20.8833843&z=16&output=embed",
+  whatsapp: "38349335005",
   social: {
-    instagram: "https://instagram.com/mobileriapisha",
-    facebook: "https://facebook.com/mobileriapisha",
-    pinterest: "https://pinterest.com/mobileriapisha",
+    instagram: "https://www.instagram.com/pisha_kitchen/",
+    facebook: "",
   },
 };
 
@@ -56,161 +59,100 @@ export const aboutTimeline = [
 
 export const services = [
   {
-    id: "manufacturing",
-    title: "Prodhimi i Mobilieve",
-    icon: "Hammer",
+    id: "custom-kitchens",
+    title: "Kuzhina me Porosi",
+    icon: "ChefHat",
     description:
-      "Prodhim i personalizuar i mobilieve për çdo ambient të shtëpisë ose zyrës suaj.",
+      "Projektojmë dhe prodhojmë kuzhina të personalizuara, të përshtatura me hapësirën dhe stilin tuaj.",
     items: [
-      "Kuzhina",
-      "Dhoma Gjumi",
-      "Dhoma Dite",
-      "Dhoma Fëmijësh",
-      "Garderoba",
-      "Mobilje Zyre",
-      "Dhoma Ngrenie",
-      "Mobilje Korridori",
+      "Kuzhina moderne pa doreza",
+      "Kuzhina me ishull",
+      "Kuzhina në formë L dhe U",
+      "Kuzhina lineare",
+      "Kolona për pajisje inkaso",
+      "Vitrina me xham dhe ndriçim",
     ],
     features: [
-      "Dimensione të personalizuara",
-      "Zgjedhje materialesh premium",
-      "Përfundime luksoze",
-      "Dizajn i personalizuar",
+      "Dimensione sipas hapësirës suaj",
+      "Materiale premium",
+      "Ndriçim LED i integruar",
+      "Mekanizma soft-close",
     ],
   },
   {
-    id: "consultation",
-    title: "Konsultim Dizajni Interior",
-    icon: "Palette",
+    id: "design",
+    title: "Projektim dhe Vizualizim 3D",
+    icon: "PenTool",
     description:
-      "Këshillim profesional për transformimin e hapësirës suaj në një ambient elegant dhe funksional.",
+      "Shihni kuzhinën tuaj para se të prodhohet, me plan të detajuar dhe vizualizim 3D.",
     items: [
-      "Planifikim hapësire",
-      "Vendosje mobiljesh",
-      "Zgjedhje materialesh",
-      "Kombinime ngjyrash",
-      "Optimizim funksional",
+      "Planifikim i hapësirës",
+      "Vizualizim 3D",
+      "Kombinime ngjyrash dhe materialesh",
+      "Optimizim i hapësirës së ruajtjes",
     ],
     features: [],
   },
   {
-    id: "bespoke",
-    title: "Zgjidhje Mobiljesh të Personalizuara",
-    icon: "Sparkles",
+    id: "materials",
+    title: "Materiale dhe Sipërfaqe Pune",
+    icon: "Layers",
     description:
-      "Krijojmë pjesë unike mobiljesh që reflektojnë personalitetin dhe stilin tuaj.",
+      "Zgjedhje e gjerë frontesh, sipërfaqesh pune dhe aksesorësh për çdo stil kuzhine.",
     items: [
-      "Dimensione unike",
-      "Dizajne ekskluzive",
-      "Zgjidhje të përshtatura",
-      "Projekte të personalizuara",
+      "Fronte mat, me shkëlqim ose me fletë druri",
+      "Sipërfaqe pune guri, kuarci ose laminati",
+      "Panele muri (backsplash) të përshtatura",
+      "Aksesorë dhe mekanizma cilësorë",
     ],
     features: [],
   },
   {
     id: "installation",
-    title: "Montim Mobiljesh",
+    title: "Matje dhe Montim Profesional",
     icon: "Wrench",
     description:
-      "Shërbim profesional dorëzimi dhe montimi me ekip të specializuar.",
+      "Nga matjet në vend deri te montimi final, me ekipin tonë të specializuar.",
     items: [
-      "Montim me precizion",
-      "Ekip profesional instalimi",
-      "Sigurim cilësie",
+      "Matje të sakta në ambient",
+      "Transport dhe montim me precizion",
+      "Vendosje e pajisjeve inkaso",
+      "Kontroll cilësie në dorëzim",
     ],
     features: [],
   },
   {
     id: "renovation",
-    title: "Rinovim dhe Përmirësim Mobiljesh",
+    title: "Rinovim Kuzhine",
     icon: "RefreshCw",
     description:
-      "Rikthejmë jetën mobilieve ekzistuese me teknika moderne rinovimi.",
+      "I japim pamje të re kuzhinës ekzistuese pa e ndërtuar gjithçka nga e para.",
     items: [
-      "Modernizim mobiljesh",
-      "Rifinim sipërfaqesh",
+      "Ndërrim frontesh",
+      "Sipërfaqe të reja pune",
+      "Modernizim i ndriçimit",
       "Përmirësime funksionale",
-      "Restaurim profesional",
     ],
     features: [],
   },
 ];
 
-export const portfolioCategories = [
-  "Të Gjitha",
-  "Kuzhina",
-  "Dhoma Gjumi",
-  "Dhomë Dite",
-  "Garderoba",
-  "Zyra",
-  "Projekte Speciale",
-];
+export const kitchenInstagram = "https://www.instagram.com/pisha_kitchen/";
+
+export const portfolioCategories = ["Të Gjitha", "Foto", "Video"];
+
+const reel = (id: string) => `https://www.instagram.com/pisha_kitchen/reel/${id}/`;
 
 export const portfolioProjects = [
-  {
-    id: 1,
-    title: "Kuzhina Minimaliste",
-    category: "Kuzhina",
-    image:
-      "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
-    large: true,
-  },
-  {
-    id: 2,
-    title: "Dhoma Gjumi Elegante",
-    category: "Dhoma Gjumi",
-    image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=80",
-    large: false,
-  },
-  {
-    id: 3,
-    title: "Dhomë Dite Luksoze",
-    category: "Dhomë Dite",
-    image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80",
-    large: false,
-  },
-  {
-    id: 4,
-    title: "Garderoba Walk-in",
-    category: "Garderoba",
-    image:
-      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80",
-    large: true,
-  },
-  {
-    id: 5,
-    title: "Zyra Ekzekutive",
-    category: "Zyra",
-    image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    large: false,
-  },
-  {
-    id: 6,
-    title: "Kuzhina Skandinave",
-    category: "Kuzhina",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-    large: false,
-  },
-  {
-    id: 7,
-    title: "Projekt Penthouse",
-    category: "Projekte Speciale",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80",
-    large: true,
-  },
-  {
-    id: 8,
-    title: "Dhoma Gjumi Master",
-    category: "Dhoma Gjumi",
-    image:
-      "https://images.unsplash.com/photo-1615529328331-f8917597711f?w=800&q=80",
-    large: false,
-  },
+  { id: 1, type: "Foto", title: "Kuzhinë në formë L me vitrina të ndriçuara", image: "/kitchens/DfOw9ZaCF94.jpg" },
+  { id: 2, type: "Video", title: "Kolonë me furrë dhe mikrovalë inkaso", image: "/kitchens/DYeBANro9B8.jpg", video: "/kitchens/DYeBANro9B8.mp4", href: reel("DYeBANro9B8") },
+  { id: 3, type: "Foto", title: "Kuzhinë me ishull dhe fronte druri", image: "/kitchens/Cu_fcAwgPQ8.jpg" },
+  { id: 4, type: "Video", title: "Kuzhinë me ishull", image: "/kitchens/DX4z9ryI3De.jpg", video: "/kitchens/DX4z9ryI3De.mp4", href: reel("DX4z9ryI3De") },
+  { id: 5, type: "Foto", title: "Kuzhinë gri me sipërfaqe pune të zezë", image: "/kitchens/DWSQPtUiPFj.jpg" },
+  { id: 6, type: "Video", title: "Kuzhinë me panel mermeri", image: "/kitchens/DMBOrb7MvX4.jpg", video: "/kitchens/DMBOrb7MvX4.mp4", href: reel("DMBOrb7MvX4") },
+  { id: 7, type: "Foto", title: "Kuzhinë lineare bardhë e zi", image: "/kitchens/C3Z-8IoNJGg.jpg" },
+  { id: 8, type: "Video", title: "Kuzhinë klasike e bardhë", image: "/kitchens/DIswQkcg31i.jpg", video: "/kitchens/DIswQkcg31i.mp4", href: reel("DIswQkcg31i") },
+  { id: 9, type: "Foto", title: "Kuzhinë e bardhë me panel druri", image: "/kitchens/Cyk3ZBSMs_C.jpg" },
 ];
 
 export const whyChooseUs = [
@@ -306,40 +248,5 @@ export const processSteps = [
     description:
       "Instalojmë dhe montojmë profesionalisht çdo element në ambientin tuaj.",
     icon: "CheckCircle",
-  },
-];
-
-export const testimonials = [
-  {
-    id: 1,
-    name: "Arben & Elona K.",
-    role: "Pronarë Shtëpie, Tiranë",
-    quote:
-      "Mobileria Pisha transformoi plotësisht kuzhinën tonë. Cilësia e punimit dhe vëmendja ndaj detajeve është e jashtëzakonshme. Rekomandojmë pa hezitim.",
-    rating: 5,
-  },
-  {
-    id: 2,
-    name: "Dr. Besnik M.",
-    role: "Dentist, Durrës",
-    quote:
-      "Zyra ime u dizajnua me profesionalizëm të lartë. Ekipi kuptoi saktësisht çfarë kërkoja dhe e realizoi përtej pritshmërive.",
-    rating: 5,
-  },
-  {
-    id: 3,
-    name: "Familja Hoxha",
-    role: "Vlorë",
-    quote:
-      "Dhoma e gjumit dhe garderoba janë thjesht të mrekullueshme. Materialet janë premium dhe montimi ishte i përsosur.",
-    rating: 5,
-  },
-  {
-    id: 4,
-    name: "Klient Korporativ",
-    role: "Hotel Riviera, Sarandë",
-    quote:
-      "Punëm me Mobileria Pisha për mobilimin e 30 dhomave. Profesionalizëm, afate të respektuara dhe cilësi e qëndrueshme.",
-    rating: 5,
   },
 ];

@@ -46,9 +46,25 @@ export default function Footer() {
               Kontakt
             </h4>
             <ul className="space-y-3 text-sm">
-              <li>{companyInfo.phone}</li>
-              <li>{companyInfo.email}</li>
-              <li>{companyInfo.address}</li>
+              <li>
+                <a href={`tel:${companyInfo.phone.replace(/\s/g, "")}`} className="hover:text-gold transition-colors">
+                  {companyInfo.phone}
+                </a>
+              </li>
+              {companyInfo.email && (
+                <li>
+                  <a href={`mailto:${companyInfo.email}`} className="hover:text-gold transition-colors">
+                    {companyInfo.email}
+                  </a>
+                </li>
+              )}
+              {companyInfo.address && (
+                <li>
+                  <a href={companyInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
+                    {companyInfo.address}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -66,6 +82,7 @@ export default function Footer() {
               >
                 <Instagram size={18} strokeWidth={1} />
               </a>
+              {companyInfo.social.facebook && (
               <a
                 href={companyInfo.social.facebook}
                 target="_blank"
@@ -75,6 +92,7 @@ export default function Footer() {
               >
                 <Facebook size={18} strokeWidth={1} />
               </a>
+              )}
             </div>
           </div>
         </div>

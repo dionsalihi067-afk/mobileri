@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import {
-  Hammer,
-  Palette,
-  Sparkles,
+  ChefHat,
+  PenTool,
+  Layers,
   Wrench,
   RefreshCw,
   ChevronDown,
@@ -16,15 +16,15 @@ import { services } from "@/lib/data";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 
 const iconMap: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>> = {
-  Hammer,
-  Palette,
-  Sparkles,
+  ChefHat,
+  PenTool,
+  Layers,
   Wrench,
   RefreshCw,
 };
 
 export default function Services() {
-  const [expandedId, setExpandedId] = useState<string | null>("manufacturing");
+  const [expandedId, setExpandedId] = useState<string | null>("custom-kitchens");
 
   return (
     <section id="services" className="bg-charcoal text-ivory relative overflow-hidden">
@@ -36,13 +36,13 @@ export default function Services() {
             Shërbimet Tona
           </span>
           <h2 className="editorial-heading text-ivory mb-6">
-            Ekspertizë në<br />
+            Kuzhina me Porosi,<br />
             <span className="italic text-gold-light">Çdo Detaj</span>
           </h2>
           <div className="luxury-divider mx-auto mb-6" />
           <p className="text-ivory/60 max-w-2xl mx-auto font-light text-lg">
-            Ofrojmë një gamë të plotë shërbimesh për transformimin e hapësirës suaj
-            në një ambient luksoz dhe funksional.
+            Jemi të specializuar vetëm në kuzhina. Nga projekti i parë deri te
+            montimi final, krijojmë kuzhina elegante dhe funksionale.
           </p>
         </ScrollReveal>
 
@@ -105,7 +105,7 @@ export default function Services() {
                           <p className="text-ivory/50 text-sm mt-6 mb-6 font-light sm:hidden">
                             {service.description}
                           </p>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:mt-6">
                             <div>
                               <h4 className="text-xs tracking-[0.2em] uppercase text-gold mb-4">
                                 Përfshin
@@ -151,6 +151,7 @@ export default function Services() {
           })}
         </motion.div>
       </div>
+
     </section>
   );
 }
